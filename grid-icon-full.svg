@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33">
+    <style>
+        line {
+            stroke: #333;
+            stroke-width: 0.5;
+        }
+
+        #minor-square line {
+            stroke: #444;
+            stroke-width: 0.35;
+        }
+    </style>
+
+    <path fill="#f0f0e0" d="M 0 3 Q 0 0, 3 0 h 27 q 3 0, 3 3 v 27 q 0 3, -3 3 H 3 Q 0 33, 0 30 Z" />
+
+    <g id="major-lines">
+        <line
+            x1="11" y1="0"
+            x2="11" y2="33" />
+
+        <line
+            x1="22" y1="0"
+            x2="22" y2="33" />
+
+        <line
+            x1="0" y1="11"
+            x2="33" y2="11" />
+
+        <line
+            x1="0" y1="22"
+            x2="33" y2="22" />
+    </g>
+
+    <g id="minor-row">
+        <use id="minor-lines" href="#major-lines" transform="scale(0.3333 0.3333)" />
+        <use href="#minor-lines" transform="translate(11 0)" />
+        <use href="#minor-lines" transform="translate(22 0)" />
+    </g>
+
+    <use href="#minor-row" transform="translate(0 11)" />
+    <use href="#minor-row" transform="translate(0 22)" />
+</svg>

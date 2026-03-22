@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>絵独 - Edoku</title>
+        <link rel="icon" type="image/x-icon" href="grid-icon-small.svg">
+
+        <link rel="stylesheet" href="styles.css" />
+
+        <script src="grid-model.js"></script>
+    </head>
+
+    <body>
+        <aside id="emoji-drawer"></aside>
+
+        <main id="game-grid"></main>
+
+        <aside id="size-selection">
+            <button>
+                <img src="grid-icon-small.svg" width="66" height="66" data-grid-size="4" data-size-label="small">
+            </button>
+            <button>
+                <img src="grid-icon-medium.svg" width="66" height="66" data-grid-size="6" data-size-label="medium">
+            </button>
+            <button>
+                <img src="grid-icon-full.svg" width="66" height="66" data-grid-size="9" data-size-label="full">
+            </button>
+        </aside>
+
+        <audio id="victory-fanfare">
+            <source src="victory_fanfare.m4a" type="audio/aac">
+            <source src="victory_fanfare.ogg" type="audio/ogg">
+        </audio>
+
+        <script>
+            const $sizeSelection = document.querySelector('#size-selection');
+            const $grid = document.querySelector('#game-grid');
+            const $drawer = document.querySelector('#emoji-drawer');
+            const $fanfare = document.querySelector('#victory-fanfare');
+
+            function dropHandler(event) {
+                if (event.target.dataset.setValue) return;
+
+                event.preventDefault();
+                event.target.innerText = event.dataTransfer.getData("text/plain");
+
+                updateModel(event.target);
+                
+                if (checkSolution()) {
+                    $grid.dataset.solved = true;
+                    $fanfare.play();
+                }
+            }
+
+            function updateModel($element) {
+                gridModel[$element.dataset.cellId] = $element.innerText;
+
+                if (validateModel())
+                    delete event.target.dataset.invalidValue;
+                else
+                    event.target.dataset.invalidValue = true;
+            }
+
+            function dragHandler(event) {
+                event.dataTransfer.setData('text/plain', event.target.innerText);
+            }
+
+            function clickHandler(event) {
+                const gridSize = event.target.dataset.gridSize;
+
+                if (!gridSize) return;
+
+                delete $grid.dataset.solved;
+
+                drawEmojiDrawer(gridSize);
+                generateInitialGrid(gridSize);
+                drawGridView(gridSize, event);
+            }
+
+            function drawGridView(gridSize, event) {
+                document.body.classList = event.target.dataset.sizeLabel;
+                $grid.innerHTML = '';
+
+                for (let i = 0; i < gridSize*gridSize; ++i) {
+                    const $cell = document.createElement('div')
+
+                    fillCell($cell, i);
+
+                    $grid.append($cell);
+                }
+            }
+
+            function fillCell($cell, i) {
+                    $cell.dataset.cellId = i;
+
+                    $cell.classList.add('cell');
+
+                    if (gridModel[i]) {
+                        $cell.innerText = gridModel[i];
+                        $cell.dataset.setValue = true;
+                    }
+                    else {
+                        $cell.addEventListener('dragover', event => event.preventDefault());
+                        $cell.addEventListener('drop', dropHandler);
+                    }
+            }
+
+            function drawEmojiDrawer(gridSize) {
+                $drawer.innerHTML = '';
+                for (let i = 0; i < gridSize; ++i) {
+                    const $span = document.createElement('span');
+
+                    $span.innerHTML = emojiList[i];
+                    $span.setAttribute('draggable', true);
+                    $span.addEventListener('dragstart', dragHandler);
+
+                    $drawer.append($span);
+                }
+            }
+
+            $sizeSelection.addEventListener('click', clickHandler);
+
+            clickHandler({target:{dataset:{gridSize: 4, sizeLabel: 'small'}}});
+        </script>
+    </body>
+</html>

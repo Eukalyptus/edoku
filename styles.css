@@ -1,0 +1,135 @@
+* {
+    border: 0;
+    color: inherit;
+    font: inherit;
+    line-height: 1;
+    margin: 0;
+    outline: 0;
+    padding: 0;
+    text-decoration: none;
+}
+
+body {
+    --fs: 2.12cm;
+
+    align-content: center;
+    background: #405060;
+    display: grid;
+    grid-template-rows: 3cm 12cm 3cm;
+    grid-template-columns: 12cm;
+    height: 100vh;
+    justify-content: center;
+    text-align: center;
+}
+
+button {
+    background: none;
+    cursor: pointer;
+    filter: drop-shadow(0 0 4px black);
+    margin: 1em;
+}
+
+.small {
+    --bgi: url(grid-icon-small.svg);
+    --fs: 2.12cm;
+    --gt: repeat(4, 3cm);
+}
+
+.medium {
+    --bgi: url(grid-icon-medium.svg);
+    --fs: 1.41cm;
+    --gt: repeat(6, 2cm);
+}
+
+.full {
+    --bgi: url(grid-icon-full.svg);
+    --fs: 0.94cm;
+    --gt: repeat(9, 1.33cm);
+}
+
+#game-grid {
+    align-content: center;
+    aspect-ratio: 1;
+    background-color: #f0f0e0;
+    background-image: var(--bgi);
+    border-radius: .5em;
+    display: grid;
+    filter: drop-shadow(0 0 4px black);
+    font-size: var(--fs);
+    grid-template-columns: var(--gt);
+    grid-template-rows: var(--gt);
+    justify-content: center;
+    outline: 4px solid rgba(51, 51, 51, 0.6);
+}
+
+#game-grid[data-solved] {
+    outline-color: goldenrod;
+}
+
+.cell {
+    align-items: center;
+    aspect-ratio: 1;
+    display: grid;
+    justify-items: center;
+}
+
+.cell:first-of-type {
+    border-top-left-radius: .5em;
+}
+
+.small .cell:nth-of-type(4) {
+    border-top-right-radius: .5em;
+}
+
+.small .cell:nth-of-type(13) {
+    border-bottom-left-radius: .5em;
+}
+
+.medium .cell:nth-of-type(6) {
+    border-top-right-radius: .5em;
+}
+
+.medium .cell:nth-of-type(31) {
+    border-bottom-left-radius: .5em;
+}
+
+.full .cell:nth-of-type(9) {
+    border-top-right-radius: .5em;
+}
+
+.full .cell:nth-of-type(73) {
+    border-bottom-left-radius: .5em;
+}
+
+.cell:last-of-type {
+    border-bottom-right-radius: .5em;
+}
+
+.cell[data-set-value] {
+    background: rgba(51, 51, 51, 0.5);
+}
+
+.cell[data-invalid-value] {
+    filter: drop-shadow(0 0 .1em rgb(255, 51, 51));
+}
+
+#emoji-drawer {
+    align-content: space-evenly;
+    display: grid;
+    grid-auto-flow: column;
+    justify-content: space-evenly;
+}
+
+#emoji-drawer span {
+    aspect-ratio: 1;
+    cursor: pointer;
+    font-size: var(--fs);
+}
+
+#emoji-drawer span:active {
+    filter: drop-shadow(0 0 4px black);
+}
+
+#victory-fanfare {
+    display: none;
+}
